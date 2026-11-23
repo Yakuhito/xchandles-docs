@@ -30,24 +30,24 @@ The two truths may be followed by an arbitrary solution. For the factor pricing 
 
 _Note_: The exponential premium puzzle can be found [here](https://github.com/Yakuhito/slot-machine/blob/master/rue-puzzles/default_puzzles/exponential_premium.rue) ([Chialisp](https://github.com/Yakuhito/slot-machine/blob/master/puzzles/default_puzzles/exponential_premium.clsp)).
 
-After a handle expires, determining a good 'next owner' is a difficult problem to solve. A clever solution is currently being used by ENS: whoever wants the handle the most would be willing to pay more for it, so auctioning the handle is a good way to go. The price starts at a high value and then decreases each second - giving everyone the chance to register it at the price they consider 'fair.' Linear pricing (e.g., the price decreases $5/hour) is unlikely to work because starting at a price no one would be willing to pay (e.g., $100 million) would result in an auction that is either too long or too short (the price decreases very rapidly). Instead, XCHandles implements an 'exponential premium' pricing strategy, where the auction starts with a very high value and the premium halves every 24 hours. The table below shows how the premium evolves over a 28-day auction when it starts at 100,000,000 wUSDC.b:&#x20;
+After a handle expires, determining a good 'next owner' is a difficult problem to solve. A clever solution is currently being used by ENS: whoever wants the handle the most would be willing to pay more for it, so auctioning the handle is a good way to go. The price starts at a high value and then decreases each second - giving everyone the chance to register it at the price they consider 'fair.' Linear pricing (e.g., the price decreases $5/hour) is unlikely to work because starting at a price no one would be willing to pay (e.g., $100 million) would result in an auction that is either too long or too short (the price decreases very rapidly). Instead, XCHandles implements an 'exponential premium' pricing strategy, where the auction starts with a very high value and the premium halves every 24 hours. The table below shows how the premium evolves over a 28-day auction when it starts at 100,000,000 wUSDC.b:
 
-| Time            | Approx. Premium     |
-| --------------- | ------------------- |
-| Day 0, Hour 0   | 99999999.63 wUSDC.b |
-| Day 0, Hour 1   | 97153878.78 wUSDC.b |
-| Day 0, Hour 12  | 70710677.75 wUSDC.b |
-| Day 1, Hour 0   | 49999999.63 wUSDC.b |
-| Day 1, Hour 12  | 35355338.69 wUSDC.b |
-| Day 2, Hour 0   | 24999999.63 wUSDC.b |
-| Day 3, Hour 0   | 12499999.63 wUSDC.b |
-| Day 7, Hour 0   | 781249.628 wUSDC.b  |
-| Day 14, Hour 0  | 6103.143 wUSDC.b    |
-| Day 21, Hour 0  | 47.311 wUSDC.b      |
-| Day 27, Hour 0  | 0.373 wUSDC.b       |
-| Day 28, Hour 22 | 0.033 wUSDC.b       |
-| Day 28, Hour 23 | 0.019 wUSDC.b       |
-| Day 28, Hour 24 | 0.008 wUSDC.b       |
+| Time                                  | Approx. Premium     |
+| ------------------------------------- | ------------------- |
+| Day 0, Hour 0                         | 99999999.63 wUSDC.b |
+| Day 0, Hour 1                         | 97153878.78 wUSDC.b |
+| Day 0, Hour 12                        | 70710677.75 wUSDC.b |
+| Day 1, Hour 0                         | 49999999.63 wUSDC.b |
+| Day 1, Hour 12                        | 35355338.69 wUSDC.b |
+| Day 2, Hour 0                         | 24999999.63 wUSDC.b |
+| Day 3, Hour 0                         | 12499999.63 wUSDC.b |
+| Day 7, Hour 0                         | 781249.628 wUSDC.b  |
+| Day 14, Hour 0                        | 6103.143 wUSDC.b    |
+| Day 21, Hour 0                        | 47.311 wUSDC.b      |
+| Day 27, Hour 0                        | 0.373 wUSDC.b       |
+| Day 28, Hour 22                       | 0.033 wUSDC.b       |
+| Day 28, Hour 23                       | 0.019 wUSDC.b       |
+| Day 28, Hour 23, Minute 59, Second 59 | \~0  wUSDC.b        |
 
 Note that the exponential premium puzzle approximates the floating value of `start_premium / 2**(time_passed /auction_start)` , with an auction taking exactly 28 days. The overall effect is that the premium halves every day, but it also takes intermediary values throughout the day. The staring premium is calculated such that the premium value after the last second is rounded down to 0. The hourly evolution of the premium can be seen in the table below:
 
