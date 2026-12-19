@@ -8,4 +8,4 @@ site:
       path: xchandle-docs
       default: true
       content:
-        directory: ./xchandle-docs
+        directory: ./
